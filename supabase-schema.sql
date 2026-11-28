@@ -41,6 +41,14 @@ create trigger trg_digimon_updated
 before update on public.digimon_entries
 for each row execute function public.set_updated_at();
 
+-- Permisos para los roles de Supabase (necesario si las tablas se crean por SQL)
+grant usage on schema public to anon, authenticated;
+grant select on public.items_captura to anon, authenticated;
+grant select on public.digimon_entries to anon, authenticated;
+grant insert, update, delete on public.items_captura to authenticated;
+grant insert, update, delete on public.digimon_entries to authenticated;
+grant select on public.profiles to authenticated;
+
 -- RLS
 alter table public.items_captura enable row level security;
 alter table public.digimon_entries enable row level security;
