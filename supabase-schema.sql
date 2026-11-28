@@ -16,6 +16,7 @@ create table if not exists public.digimon_entries (
   felicidad_por_corazon integer not null check (felicidad_por_corazon > 0),
   felicidad_total integer generated always as (felicidad_por_corazon * 3) stored,
   nivel_maximo integer,
+  sprite_url text,
   notas text,
   created_at timestamptz default now(),
   updated_at timestamptz default now()

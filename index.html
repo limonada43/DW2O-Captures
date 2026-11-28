@@ -53,6 +53,7 @@
           <input id="entry-nombre" type="text" placeholder="Nombre Digimon" required />
           <input id="entry-felicidad" type="number" min="1" placeholder="Felicidad por corazón" required />
           <input id="entry-nivelmax" type="number" min="1" placeholder="Nivel máximo (opcional)" />
+          <input id="entry-sprite" type="url" placeholder="URL sprite (opcional)" />
           <input id="entry-notas" type="text" placeholder="Notas (opcional)" />
           <button type="submit">Guardar</button>
           <button type="button" id="btn-cancel-edit">Cancelar</button>
@@ -62,7 +63,7 @@
         <div id="items-edit"></div>
 
         <h3>Importación masiva (CSV)</h3>
-        <p class="hint">Formato: nivel,nombre,felicidad_por_corazon,nivel_maximo (nivel_maximo opcional)</p>
+        <p class="hint">Formato: nivel,nombre,felicidad_por_corazon,nivel_maximo,sprite_url (opcionales nivel_maximo y sprite_url)</p>
         <textarea id="import-text" rows="6" placeholder="10,Kunemon,35,"></textarea>
         <button id="btn-import">Importar</button>
         <div id="import-status"></div>

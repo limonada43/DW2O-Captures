@@ -40,7 +40,9 @@ function bestCombo(target) {
 }
 
 // ---------- Sprites ----------
-function spriteUrl(nombre) {
+function spriteUrl(e) {
+  if (e && e.sprite_url) return e.sprite_url;
+  const nombre = (e && e.nombre) ? e.nombre : e;
   // DAPI: https://digi-api.com/images/digimon/w/{Nombre}.png
   return `https://digi-api.com/images/digimon/w/${encodeURIComponent(nombre)}.png`;
 }
@@ -112,7 +114,7 @@ function renderResults() {
     const nm = e.nivel_maximo == null ? "—" : e.nivel_maximo;
     const adminActions = isAdmin ? `<button data-edit="${e.id}">✏️</button> <button data-del="${e.id}" class="danger">🗑</button>` : "";
     return `<tr>
-      <td><img class="sprite" src="${spriteUrl(e.nombre)}" alt="${e.nombre}" onerror="this.style.display='none'" /></td>
+      <td><img class="sprite" src="${spriteUrl(e)}" alt="${e.nombre}" onerror="this.style.display='none'" /></td>
       <td>${e.nombre}</td>
       <td>${e.nivel}</td>
       <td>${e.felicidad_por_corazon}</td>
@@ -139,6 +141,7 @@ function renderResults() {
       document.getElementById("entry-nombre").value = e.nombre;
       document.getElementById("entry-felicidad").value = e.felicidad_por_corazon;
       document.getElementById("entry-nivelmax").value = e.nivel_maximo ?? "";
+      document.getElementById("entry-sprite").value = e.sprite_url ?? "";
       document.getElementById("entry-notas").value = e.notas ?? "";
       window.scrollTo({top: document.getElementById("admin-section").offsetTop, behavior:"smooth"});
     });
@@ -193,6 +196,7 @@ document.getElementById("entry-form").addEventListener("submit", async (ev) => {
     nombre: document.getElementById("entry-nombre").value.trim(),
     felicidad_por_corazon: parseInt(document.getElementById("entry-felicidad").value, 10),
     nivel_maximo: document.getElementById("entry-nivelmax").value ? parseInt(document.getElementById("entry-nivelmax").value, 10) : null,
+    sprite_url: document.getElementById("entry-sprite").value.trim() || null,
     notas: document.getElementById("entry-notas").value.trim() || null,
   };
   let error;
@@ -227,6 +231,7 @@ document.getElementById("btn-import").addEventListener("click", async () => {
       nombre: parts[1],
       felicidad_por_corazon: parseInt(parts[2], 10),
       nivel_maximo: parts[3] ? parseInt(parts[3], 10) : null,
+      sprite_url: parts[4] || null,
     });
   }
   const { error } = await supabase.from("digimon_entries").insert(rows);
