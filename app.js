@@ -65,6 +65,13 @@ let guideSprites = {};
 let guideSpritesLower = {};
 let allNameCandidates = [];
 
+// Alias para nombres cuya capitalizacion difiere de la guia
+const SPRITE_ALIASES = {
+  "blackgatomon": "BlackGatomon",
+  "mudfrigimon": "MudFrigimon",
+  "morishellmon": "MoriShellmon",
+};
+
 function buildNameCandidates() {
   const set = new Set();
   Object.keys(guideSprites).forEach(n => set.add(n));
