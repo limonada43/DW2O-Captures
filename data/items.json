@@ -1,0 +1,27 @@
+[
+  {
+    "clase": "E",
+    "valor": 10,
+    "nombre": "E"
+  },
+  {
+    "clase": "D",
+    "valor": 20,
+    "nombre": "D"
+  },
+  {
+    "clase": "C",
+    "valor": 40,
+    "nombre": "C"
+  },
+  {
+    "clase": "B",
+    "valor": 80,
+    "nombre": "B"
+  },
+  {
+    "clase": "A",
+    "valor": 160,
+    "nombre": "A"
+  }
+]

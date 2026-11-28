@@ -1,0 +1,245 @@
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+const supabase = createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
+
+// ---------- Mejor combinacion (min items, luego min sobrante) ----------
+const ITEM_ORDER = [["A",160],["B",80],["C",40],["D",20],["E",10]];
+function bestCombo(target) {
+  if (!target || target <= 0) return null;
+  const maxSum = target + 160;
+  const INF = 1e9;
+  const dp = new Array(maxSum+1).fill(INF);
+  const parent = new Array(maxSum+1).fill(null);
+  dp[0] = 0;
+  for (let amt = 1; amt <= maxSum; amt++) {
+    for (const [cls, val] of ITEM_ORDER) {
+      if (amt >= val && dp[amt-val]+1 < dp[amt]) {
+        dp[amt] = dp[amt-val]+1;
+        parent[amt] = [cls, amt-val];
+      }
+    }
+  }
+  let bestAmt = null;
+  for (let amt = target; amt <= maxSum; amt++) {
+    if (dp[amt] < INF) {
+      if (bestAmt === null || dp[amt] < dp[bestAmt] || (dp[amt] === dp[bestAmt] && amt < bestAmt)) {
+        bestAmt = amt;
+      }
+    }
+  }
+  if (bestAmt === null) return null;
+  const combo = {};
+  let amt = bestAmt;
+  while (amt > 0) {
+    const [cls, prev] = parent[amt];
+    combo[cls] = (combo[cls]||0) + 1;
+    amt = prev;
+  }
+  const parts = ITEM_ORDER.map(([cls]) => combo[cls] ? `${combo[cls]}${cls}` : null).filter(Boolean);
+  return { texto: parts.join(" + "), suma: bestAmt, sobrante: bestAmt-target, items: dp[bestAmt], mala: dp[bestAmt] > 9 };
+}
+
+// ---------- Sprites ----------
+function spriteUrl(nombre) {
+  // DAPI: https://digi-api.com/images/digimon/w/{Nombre}.png
+  return `https://digi-api.com/images/digimon/w/${encodeURIComponent(nombre)}.png`;
+}
+
+// ---------- Estado ----------
+let allEntries = [];
+let items = [];
+let isAdmin = false;
+
+// ---------- Render items ----------
+async function loadItems() {
+  const { data, error } = await supabase.from("items_captura").select("*").order("clase", { ascending: false });
+  if (error) { console.error(error); return; }
+  items = data || [];
+  const tbody = document.querySelector("#items-table tbody");
+  tbody.innerHTML = items.map(it => `<tr><td>${it.clase}</td><td>${it.valor}</td></tr>`).join("");
+  // admin edit
+  const box = document.getElementById("items-edit");
+  if (box) {
+    box.innerHTML = items.map(it => `
+      <div>
+        <strong>${it.clase}</strong>
+        <input type="number" data-clase="${it.clase}" value="${it.valor}" min="1" style="width:80px" />
+        <button data-save="${it.clase}">Guardar</button>
+      </div>`).join("");
+    box.querySelectorAll("button[data-save]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const clase = btn.dataset.save;
+        const input = box.querySelector(`input[data-clase="${clase}"]`);
+        const val = parseInt(input.value, 10);
+        const { error } = await supabase.from("items_captura").update({ valor: val }).eq("clase", clase);
+        if (error) alert("Error: " + error.message); else { alert("Guardado"); loadItems(); loadEntries(); }
+      });
+    });
+  }
+}
+
+// ---------- Render entries ----------
+async function loadEntries() {
+  const { data, error } = await supabase.from("digimon_entries").select("*").order("nivel").order("nombre");
+  if (error) { console.error(error); return; }
+  allEntries = data || [];
+  renderResults();
+  populateLevelFilter();
+}
+
+function populateLevelFilter() {
+  const sel = document.getElementById("level-filter");
+  const levels = [...new Set(allEntries.map(e => e.nivel))].sort((a,b)=>a-b);
+  const current = sel.value;
+  sel.innerHTML = '<option value="">Todos</option>' + levels.map(l => `<option value="${l}">${l}</option>`).join("");
+  sel.value = current;
+}
+
+function renderResults() {
+  const q = document.getElementById("search").value.trim().toLowerCase();
+  const lvl = document.getElementById("level-filter").value;
+  let filtered = allEntries;
+  if (q) filtered = filtered.filter(e => e.nombre.toLowerCase().includes(q));
+  if (lvl) filtered = filtered.filter(e => String(e.nivel) === lvl);
+
+  const container = document.getElementById("results");
+  if (filtered.length === 0) { container.innerHTML = "<p>Sin resultados.</p>"; return; }
+
+  // group by search? just table
+  const rows = filtered.map(e => {
+    const bc = bestCombo(e.felicidad_total);
+    const comboHtml = bc ? `<span class="combo">${bc.texto}</span><br><small>suma ${bc.suma}, sobrante ${bc.sobrante}, items ${bc.items}${bc.mala ? ' <span class="bad">(mala)</span>' : ''}</small>` : "-";
+    const nm = e.nivel_maximo == null ? "—" : e.nivel_maximo;
+    const adminActions = isAdmin ? `<button data-edit="${e.id}">✏️</button> <button data-del="${e.id}" class="danger">🗑</button>` : "";
+    return `<tr>
+      <td><img class="sprite" src="${spriteUrl(e.nombre)}" alt="${e.nombre}" onerror="this.style.display='none'" /></td>
+      <td>${e.nombre}</td>
+      <td>${e.nivel}</td>
+      <td>${e.felicidad_por_corazon}</td>
+      <td>${e.felicidad_total}</td>
+      <td>${comboHtml}</td>
+      <td>${nm}</td>
+      <td>${adminActions}</td>
+    </tr>`;
+  }).join("");
+
+  container.innerHTML = `
+    <table>
+      <thead><tr><th></th><th>Digimon</th><th>Nivel</th><th>Felicidad/corazón</th><th>Total (3 corazones)</th><th>Mejor combinación</th><th>Nivel máximo</th><th></th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+
+  // admin action handlers
+  container.querySelectorAll("button[data-edit]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const e = allEntries.find(x => x.id === btn.dataset.edit);
+      if (!e) return;
+      document.getElementById("entry-id").value = e.id;
+      document.getElementById("entry-nivel").value = e.nivel;
+      document.getElementById("entry-nombre").value = e.nombre;
+      document.getElementById("entry-felicidad").value = e.felicidad_por_corazon;
+      document.getElementById("entry-nivelmax").value = e.nivel_maximo ?? "";
+      document.getElementById("entry-notas").value = e.notas ?? "";
+      window.scrollTo({top: document.getElementById("admin-section").offsetTop, behavior:"smooth"});
+    });
+  });
+  container.querySelectorAll("button[data-del]").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      if (!confirm("¿Borrar esta entrada?")) return;
+      const { error } = await supabase.from("digimon_entries").delete().eq("id", btn.dataset.del);
+      if (error) alert("Error: " + error.message); else loadEntries();
+    });
+  });
+}
+
+// ---------- Admin auth ----------
+async function checkSession() {
+  const { data } = await supabase.auth.getSession();
+  const user = data?.session?.user;
+  if (user) {
+    // check admin
+    const { data: prof } = await supabase.from("profiles").select("is_admin").eq("user_id", user.id).maybeSingle();
+    isAdmin = !!prof?.is_admin;
+    document.getElementById("auth-logged-out").style.display = "none";
+    document.getElementById("auth-logged-in").style.display = "flex";
+    document.getElementById("admin-user").textContent = user.email + (isAdmin ? " (admin)" : " (sin permisos)");
+    document.getElementById("admin-panel").style.display = isAdmin ? "block" : "none";
+  } else {
+    isAdmin = false;
+    document.getElementById("auth-logged-out").style.display = "flex";
+    document.getElementById("auth-logged-in").style.display = "none";
+    document.getElementById("admin-panel").style.display = "none";
+  }
+  renderResults();
+}
+
+document.getElementById("btn-login").addEventListener("click", async () => {
+  const email = document.getElementById("admin-email").value.trim();
+  const password = document.getElementById("admin-password").value;
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) alert("Error login: " + error.message); else checkSession();
+});
+document.getElementById("btn-logout").addEventListener("click", async () => {
+  await supabase.auth.signOut();
+  checkSession();
+});
+
+// ---------- Entry form ----------
+document.getElementById("entry-form").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const id = document.getElementById("entry-id").value;
+  const payload = {
+    nivel: parseInt(document.getElementById("entry-nivel").value, 10),
+    nombre: document.getElementById("entry-nombre").value.trim(),
+    felicidad_por_corazon: parseInt(document.getElementById("entry-felicidad").value, 10),
+    nivel_maximo: document.getElementById("entry-nivelmax").value ? parseInt(document.getElementById("entry-nivelmax").value, 10) : null,
+    notas: document.getElementById("entry-notas").value.trim() || null,
+  };
+  let error;
+  if (id) {
+    ({ error } = await supabase.from("digimon_entries").update(payload).eq("id", id));
+  } else {
+    ({ error } = await supabase.from("digimon_entries").insert(payload));
+  }
+  if (error) alert("Error: " + error.message);
+  else {
+    document.getElementById("entry-form").reset();
+    document.getElementById("entry-id").value = "";
+    loadEntries();
+  }
+});
+document.getElementById("btn-cancel-edit").addEventListener("click", () => {
+  document.getElementById("entry-form").reset();
+  document.getElementById("entry-id").value = "";
+});
+
+// ---------- Import CSV ----------
+document.getElementById("btn-import").addEventListener("click", async () => {
+  const text = document.getElementById("import-text").value.trim();
+  if (!text) return;
+  const lines = text.split(/\n/).map(l => l.trim()).filter(Boolean);
+  const rows = [];
+  for (const line of lines) {
+    const parts = line.split(",").map(s => s.trim());
+    if (parts.length < 3) continue;
+    rows.push({
+      nivel: parseInt(parts[0], 10),
+      nombre: parts[1],
+      felicidad_por_corazon: parseInt(parts[2], 10),
+      nivel_maximo: parts[3] ? parseInt(parts[3], 10) : null,
+    });
+  }
+  const { error } = await supabase.from("digimon_entries").insert(rows);
+  const status = document.getElementById("import-status");
+  if (error) status.textContent = "Error: " + error.message;
+  else { status.textContent = `Importadas ${rows.length} filas.`; document.getElementById("import-text").value = ""; loadEntries(); }
+});
+
+// ---------- Init ----------
+document.getElementById("search").addEventListener("input", renderResults);
+document.getElementById("level-filter").addEventListener("change", renderResults);
+
+loadItems();
+loadEntries();
+checkSession();
+supabase.auth.onAuthStateChange(() => checkSession());

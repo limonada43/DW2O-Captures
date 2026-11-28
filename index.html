@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DW2O Captures</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>DW2O Captures</h1>
+    <p class="subtitle">Amistad necesaria para capturar Digimon por nivel de dominio</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Items de captura</h2>
+      <table id="items-table">
+        <thead><tr><th>Clase</th><th>Valor (amistad)</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Buscar Digimon</h2>
+      <input id="search" type="text" placeholder="Nombre del Digimon..." autocomplete="off" />
+      <label class="filter">
+        Nivel:
+        <select id="level-filter"><option value="">Todos</option></select>
+      </label>
+      <div id="results"></div>
+    </section>
+
+    <section class="card" id="admin-section">
+      <h2>Administración</h2>
+      <div id="auth-box">
+        <div id="auth-logged-out">
+          <input id="admin-email" type="email" placeholder="Email admin" />
+          <input id="admin-password" type="password" placeholder="Contraseña" />
+          <button id="btn-login">Entrar</button>
+        </div>
+        <div id="auth-logged-in" style="display:none">
+          <span id="admin-user"></span>
+          <button id="btn-logout">Salir</button>
+        </div>
+      </div>
+
+      <div id="admin-panel" style="display:none">
+        <h3>Añadir / editar entrada</h3>
+        <form id="entry-form">
+          <input type="hidden" id="entry-id" />
+          <input id="entry-nivel" type="number" min="1" placeholder="Nivel" required />
+          <input id="entry-nombre" type="text" placeholder="Nombre Digimon" required />
+          <input id="entry-felicidad" type="number" min="1" placeholder="Felicidad por corazón" required />
+          <input id="entry-nivelmax" type="number" min="1" placeholder="Nivel máximo (opcional)" />
+          <input id="entry-notas" type="text" placeholder="Notas (opcional)" />
+          <button type="submit">Guardar</button>
+          <button type="button" id="btn-cancel-edit">Cancelar</button>
+        </form>
+
+        <h3>Editar valores de items</h3>
+        <div id="items-edit"></div>
+
+        <h3>Importación masiva (CSV)</h3>
+        <p class="hint">Formato: nivel,nombre,felicidad_por_corazon,nivel_maximo (nivel_maximo opcional)</p>
+        <textarea id="import-text" rows="6" placeholder="10,Kunemon,35,"></textarea>
+        <button id="btn-import">Importar</button>
+        <div id="import-status"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Datos de Digimon World 2 Online. Fan project, no afiliado a Bandai Namco.</p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

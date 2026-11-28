@@ -1,0 +1,58 @@
+:root {
+  --bg: #0f1115;
+  --card: #1a1d24;
+  --fg: #e8e8e8;
+  --muted: #9aa0a6;
+  --accent: #6cf;
+  --danger: #f66;
+  --ok: #6f6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.5;
+}
+header { padding: 1.5rem 1rem; text-align: center; }
+header h1 { margin: 0; color: var(--accent); }
+.subtitle { color: var(--muted); margin: 0.25rem 0 0; }
+main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
+.card {
+  background: var(--card);
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+.card h2 { margin-top: 0; color: var(--accent); }
+table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+th, td { padding: 0.5rem; border-bottom: 1px solid #2a2e36; text-align: left; vertical-align: middle; }
+th { color: var(--accent); }
+input, select, textarea, button {
+  font: inherit;
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid #2a2e36;
+  background: #0f1115;
+  color: var(--fg);
+}
+button { background: var(--accent); color: #000; border: none; cursor: pointer; font-weight: 600; }
+button:hover { filter: brightness(1.1); }
+button.danger { background: var(--danger); color: #fff; }
+.filter { margin-left: 1rem; color: var(--muted); }
+#search { width: 100%; max-width: 320px; }
+.sprite { width: 40px; height: 40px; image-rendering: pixelated; background: #0002; border-radius: 4px; }
+.combo { font-family: monospace; color: var(--ok); }
+.bad { color: var(--danger); }
+.hint { color: var(--muted); font-size: 0.85rem; }
+#admin-section form { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+#admin-section form input { flex: 1 1 140px; }
+#auth-box { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+#results { margin-top: 1rem; overflow-x: auto; }
+footer { text-align: center; color: var(--muted); padding: 2rem 1rem; font-size: 0.85rem; }
+@media (max-width: 600px) {
+  table { font-size: 0.85rem; }
+  .sprite { width: 32px; height: 32px; }
+}

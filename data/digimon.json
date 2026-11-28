@@ -1,0 +1,506 @@
+[
+  {
+    "nivel": 10,
+    "nombre": "Kunemon",
+    "felicidad_por_corazon": 35,
+    "felicidad_total": 105,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 10,
+    "nombre": "Dolphmon",
+    "felicidad_por_corazon": 50,
+    "felicidad_total": 150,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 10,
+    "nombre": "Coelamon",
+    "felicidad_por_corazon": 50,
+    "felicidad_total": 150,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 10,
+    "nombre": "Seadramon",
+    "felicidad_por_corazon": 75,
+    "felicidad_total": 225,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 10,
+    "nombre": "Angemon",
+    "felicidad_por_corazon": 75,
+    "felicidad_total": 225,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 10,
+    "nombre": "Saberdramon",
+    "felicidad_por_corazon": 75,
+    "felicidad_total": 225,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 10,
+    "nombre": "Ninjamon",
+    "felicidad_por_corazon": 50,
+    "felicidad_total": 150,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 10,
+    "nombre": "Piddomon",
+    "felicidad_por_corazon": 50,
+    "felicidad_total": 150,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 10,
+    "nombre": "Tyranomon",
+    "felicidad_por_corazon": 50,
+    "felicidad_total": 150,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 10,
+    "nombre": "Tortomon",
+    "felicidad_por_corazon": 50,
+    "felicidad_total": 150,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 12,
+    "nombre": "Wizardmon",
+    "felicidad_por_corazon": 50,
+    "felicidad_total": 150,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 12,
+    "nombre": "Deltamon",
+    "felicidad_por_corazon": 50,
+    "felicidad_total": 150,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 12,
+    "nombre": "Shellmon",
+    "felicidad_por_corazon": 75,
+    "felicidad_total": 225,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 12,
+    "nombre": "Ninjamon",
+    "felicidad_por_corazon": 50,
+    "felicidad_total": 150,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 12,
+    "nombre": "Meramon",
+    "felicidad_por_corazon": 50,
+    "felicidad_total": 150,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 12,
+    "nombre": "Bakemon",
+    "felicidad_por_corazon": 50,
+    "felicidad_total": 150,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 12,
+    "nombre": "Icemon",
+    "felicidad_por_corazon": 50,
+    "felicidad_total": 150,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 12,
+    "nombre": "Coelamon",
+    "felicidad_por_corazon": 50,
+    "felicidad_total": 150,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 12,
+    "nombre": "Tuskmon",
+    "felicidad_por_corazon": 75,
+    "felicidad_total": 225,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 12,
+    "nombre": "Apemon",
+    "felicidad_por_corazon": 75,
+    "felicidad_total": 225,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 12,
+    "nombre": "Darkrizamon",
+    "felicidad_por_corazon": 50,
+    "felicidad_total": 150,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 12,
+    "nombre": "Devidramon",
+    "felicidad_por_corazon": 75,
+    "felicidad_total": 225,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 12,
+    "nombre": "Saberdramon",
+    "felicidad_por_corazon": 67,
+    "felicidad_total": 201,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 12,
+    "nombre": "Yanmamon",
+    "felicidad_por_corazon": 50,
+    "felicidad_total": 150,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 13,
+    "nombre": "Shellmon",
+    "felicidad_por_corazon": 82,
+    "felicidad_total": 246,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 13,
+    "nombre": "Clockmon",
+    "felicidad_por_corazon": 82,
+    "felicidad_total": 246,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 13,
+    "nombre": "Coelamon",
+    "felicidad_por_corazon": 82,
+    "felicidad_total": 246,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 13,
+    "nombre": "Mojyamon",
+    "felicidad_por_corazon": 55,
+    "felicidad_total": 165,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 13,
+    "nombre": "Devidramon",
+    "felicidad_por_corazon": 82,
+    "felicidad_total": 246,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 13,
+    "nombre": "Tuskmon",
+    "felicidad_por_corazon": 82,
+    "felicidad_total": 246,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 13,
+    "nombre": "Deltamon",
+    "felicidad_por_corazon": 55,
+    "felicidad_total": 165,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 13,
+    "nombre": "Flymon",
+    "felicidad_por_corazon": 55,
+    "felicidad_total": 165,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 13,
+    "nombre": "Blackgatomon",
+    "felicidad_por_corazon": 82,
+    "felicidad_total": 246,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 13,
+    "nombre": "Hyogamon",
+    "felicidad_por_corazon": 55,
+    "felicidad_total": 165,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 13,
+    "nombre": "Numemon",
+    "felicidad_por_corazon": 55,
+    "felicidad_total": 165,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 13,
+    "nombre": "Nanimon",
+    "felicidad_por_corazon": 55,
+    "felicidad_total": 165,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 13,
+    "nombre": "IceDevimon",
+    "felicidad_por_corazon": 55,
+    "felicidad_total": 165,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 14,
+    "nombre": "J-Mojyamon",
+    "felicidad_por_corazon": 90,
+    "felicidad_total": 270,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 14,
+    "nombre": "Ikkakumon",
+    "felicidad_por_corazon": 60,
+    "felicidad_total": 180,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 14,
+    "nombre": "Saberdramon",
+    "felicidad_por_corazon": 90,
+    "felicidad_total": 270,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 14,
+    "nombre": "Tankmon",
+    "felicidad_por_corazon": 60,
+    "felicidad_total": 180,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 14,
+    "nombre": "Kokatorimon",
+    "felicidad_por_corazon": 60,
+    "felicidad_total": 180,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 14,
+    "nombre": "Kiwimon",
+    "felicidad_por_corazon": 60,
+    "felicidad_total": 180,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 14,
+    "nombre": "Airdramon",
+    "felicidad_por_corazon": 60,
+    "felicidad_total": 180,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 14,
+    "nombre": "Unimon",
+    "felicidad_por_corazon": 60,
+    "felicidad_total": 180,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 14,
+    "nombre": "Kuwagamon",
+    "felicidad_por_corazon": 60,
+    "felicidad_total": 180,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 14,
+    "nombre": "Vegiemon",
+    "felicidad_por_corazon": 60,
+    "felicidad_total": 180,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 14,
+    "nombre": "Tuskmon",
+    "felicidad_por_corazon": 90,
+    "felicidad_total": 270,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 14,
+    "nombre": "Greymon",
+    "felicidad_por_corazon": 60,
+    "felicidad_total": 180,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 14,
+    "nombre": "Guardromon",
+    "felicidad_por_corazon": 90,
+    "felicidad_total": 270,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 14,
+    "nombre": "Raremon",
+    "felicidad_por_corazon": 60,
+    "felicidad_total": 180,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 14,
+    "nombre": "Ogremon",
+    "felicidad_por_corazon": 75,
+    "felicidad_total": 225,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 14,
+    "nombre": "Garurumon",
+    "felicidad_por_corazon": 90,
+    "felicidad_total": 270,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 15,
+    "nombre": "Tortomon",
+    "felicidad_por_corazon": 65,
+    "felicidad_total": 195,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 15,
+    "nombre": "Unimon",
+    "felicidad_por_corazon": 65,
+    "felicidad_total": 195,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 15,
+    "nombre": "Octomon",
+    "felicidad_por_corazon": 65,
+    "felicidad_total": 195,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 15,
+    "nombre": "Icemon",
+    "felicidad_por_corazon": 65,
+    "felicidad_total": 195,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 15,
+    "nombre": "Garurumon",
+    "felicidad_por_corazon": 97,
+    "felicidad_total": 291,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 15,
+    "nombre": "Mudfrigimon",
+    "felicidad_por_corazon": 65,
+    "felicidad_total": 195,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 15,
+    "nombre": "Morishellmon",
+    "felicidad_por_corazon": 65,
+    "felicidad_total": 195,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 15,
+    "nombre": "Guardromon",
+    "felicidad_por_corazon": 97,
+    "felicidad_total": 291,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 15,
+    "nombre": "Flymon",
+    "felicidad_por_corazon": 65,
+    "felicidad_total": 195,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 15,
+    "nombre": "Soulmon",
+    "felicidad_por_corazon": 65,
+    "felicidad_total": 195,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 15,
+    "nombre": "Darkrizamon",
+    "felicidad_por_corazon": 65,
+    "felicidad_total": 195,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 15,
+    "nombre": "Gekomon",
+    "felicidad_por_corazon": 65,
+    "felicidad_total": 195,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 15,
+    "nombre": "Airdramon",
+    "felicidad_por_corazon": 65,
+    "felicidad_total": 195,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 15,
+    "nombre": "Mojyamon",
+    "felicidad_por_corazon": 65,
+    "felicidad_total": 195,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 15,
+    "nombre": "Woodmon",
+    "felicidad_por_corazon": 65,
+    "felicidad_total": 195,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 15,
+    "nombre": "Tuskmon",
+    "felicidad_por_corazon": 82,
+    "felicidad_total": 246,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 15,
+    "nombre": "P-Sukamon",
+    "felicidad_por_corazon": 65,
+    "felicidad_total": 195,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 15,
+    "nombre": "Ikkakumon",
+    "felicidad_por_corazon": 65,
+    "felicidad_total": 195,
+    "nivel_maximo": null
+  },
+  {
+    "nivel": 15,
+    "nombre": "Gatomon",
+    "felicidad_por_corazon": 65,
+    "felicidad_total": 195,
+    "nivel_maximo": null
+  }
+]
