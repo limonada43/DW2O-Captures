@@ -67,7 +67,12 @@
         <p class="hint">Formato: nivel,nombre,felicidad_por_corazon,nivel_maximo,sprite_url (opcionales nivel_maximo y sprite_url)</p>
         <textarea id="import-text" rows="6" placeholder="10,Kunemon,35,"></textarea>
         <button id="btn-import">Importar</button>
+        <input type="file" id="import-file" accept=".csv,text/csv" />
         <div id="import-status"></div>
+        <div style="margin-top:1rem;display:flex;gap:0.5rem;flex-wrap:wrap">
+          <button id="btn-export">Exportar Digimon (CSV)</button>
+          <button id="btn-export-items">Exportar Items (CSV)</button>
+        </div>
       </div>
     </section>
   </main>

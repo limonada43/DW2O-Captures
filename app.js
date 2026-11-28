@@ -252,6 +252,54 @@ document.getElementById("btn-import").addEventListener("click", async () => {
   else { status.textContent = `Importadas ${rows.length} filas.`; document.getElementById("import-text").value = ""; loadEntries(); }
 });
 
+// ---------- Import desde archivo ----------
+document.getElementById("import-file").addEventListener("change", (ev) => {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => { document.getElementById("import-text").value = reader.result; };
+  reader.readAsText(file);
+});
+
+// ---------- Exportar CSV ----------
+function csvEscape(v) {
+  if (v == null) return "";
+  const s = String(v);
+  if (/[",\n]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
+  return s;
+}
+function downloadCsv(filename, rows) {
+  const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+document.getElementById("btn-export").addEventListener("click", async () => {
+  const { data, error } = await supabase.from("digimon_entries").select("*").order("nivel").order("nombre");
+  if (error) { alert("Error: " + error.message); return; }
+  const lines = ["nivel,nombre,felicidad_por_corazon,nivel_maximo,sprite_url"];
+  for (const e of data || []) {
+    lines.push([e.nivel, e.nombre, e.felicidad_por_corazon, e.nivel_maximo, e.sprite_url].map(csvEscape).join(","));
+  }
+  downloadCsv("dw2o_digimon.csv", lines);
+});
+
+document.getElementById("btn-export-items").addEventListener("click", async () => {
+  const { data, error } = await supabase.from("items_captura").select("*").order("clase", { ascending: false });
+  if (error) { alert("Error: " + error.message); return; }
+  const lines = ["clase,valor,nombre"];
+  for (const it of data || []) {
+    lines.push([it.clase, it.valor, it.nombre].map(csvEscape).join(","));
+  }
+  downloadCsv("dw2o_items.csv", lines);
+});
+
 // ---------- Sprite preview en admin ----------
 function updateSpritePreview() {
   const name = document.getElementById("entry-nombre").value.trim();
