@@ -124,6 +124,8 @@ async function loadEntries() {
   if (error) { console.error(error); return; }
   allEntries = data || [];
   buildNameCandidates();
+  const ec = document.getElementById("entry-count");
+  if (ec) ec.textContent = "Total de entradas: " + allEntries.length;
   renderResults();
   populateLevelFilter();
 }
@@ -225,6 +227,44 @@ function cancelFilter(col) {
   openFilterCol = null;
   pendingFilters = {};
   renderResults();
+}
+
+function loadStateFromUrl() {
+  const p = new URLSearchParams(window.location.search);
+  const q = p.get("q");
+  if (q != null) document.getElementById("search").value = q;
+  const lvl = p.get("level");
+  if (lvl != null) document.getElementById("level-filter").value = lvl;
+  const sort = p.get("sort");
+  if (sort) { sortCol = sort; sortDir = p.get("dir") === "desc" ? "desc" : "asc"; }
+  for (const key of ["nombre", "nivel", "felicidad_por_corazon", "felicidad_total", "nivel_maximo"]) {
+    const v = p.get("f_" + key);
+    if (v != null) {
+      const vals = v.split(",").map(s => s.trim()).filter(Boolean);
+      filters[key] = new Set(vals);
+    }
+  }
+}
+
+function syncUrl() {
+  const p = new URLSearchParams();
+  const q = document.getElementById("search").value.trim();
+  if (q) p.set("q", q);
+  const lvl = document.getElementById("level-filter").value;
+  if (lvl) p.set("level", lvl);
+  if (sortCol) {
+    p.set("sort", sortCol);
+    if (sortDir !== "asc") p.set("dir", "desc");
+  }
+  for (const key of Object.keys(filters)) {
+    const sel = filters[key];
+    if (sel && sel.size) {
+      const all = distinctValues(key);
+      if (sel.size !== all.length) p.set("f_" + key, [...sel].join(","));
+    }
+  }
+  const newUrl = window.location.pathname + (p.toString() ? "?" + p.toString() : "");
+  window.history.replaceState(null, "", newUrl);
 }
 
 function renderResults() {
@@ -366,6 +406,7 @@ function renderResults() {
       if (error) alert("Error: " + error.message); else loadEntries();
     });
   });
+  syncUrl();
 }
 
 // ---------- Admin auth ----------
@@ -404,9 +445,16 @@ document.getElementById("btn-logout").addEventListener("click", async () => {
 document.getElementById("entry-form").addEventListener("submit", async (ev) => {
   ev.preventDefault();
   const id = document.getElementById("entry-id").value;
+  const nivel = parseInt(document.getElementById("entry-nivel").value, 10);
+  const nombre = document.getElementById("entry-nombre").value.trim();
+  const dup = allEntries.find(e => e.nivel === nivel && e.nombre.toLowerCase() === nombre.toLowerCase() && e.id !== id);
+  if (dup) {
+    alert("Ya existe un Digimon con ese nombre en el nivel " + nivel + ". No se permiten duplicados.");
+    return;
+  }
   const payload = {
-    nivel: parseInt(document.getElementById("entry-nivel").value, 10),
-    nombre: document.getElementById("entry-nombre").value.trim(),
+    nivel: nivel,
+    nombre: nombre,
     felicidad_por_corazon: parseInt(document.getElementById("entry-felicidad").value, 10),
     nivel_maximo: document.getElementById("entry-nivelmax").value ? parseInt(document.getElementById("entry-nivelmax").value, 10) : null,
     sprite_url: document.getElementById("entry-sprite").value.trim() || null,
@@ -555,6 +603,16 @@ document.addEventListener("click", (ev) => {
 // ---------- Init ----------
 document.getElementById("search").addEventListener("input", renderResults);
 document.getElementById("level-filter").addEventListener("change", renderResults);
+document.getElementById("btn-clear-filters").addEventListener("click", () => {
+  document.getElementById("search").value = "";
+  document.getElementById("level-filter").value = "";
+  sortCol = null;
+  sortDir = "asc";
+  filters = {};
+  pendingFilters = {};
+  openFilterCol = null;
+  renderResults();
+});
 
-loadGuideSprites().then(() => { loadItems(); loadEntries(); checkSession(); });
+loadGuideSprites().then(() => { loadItems(); loadEntries().then(() => { loadStateFromUrl(); renderResults(); checkSession(); }); });
 supabase.auth.onAuthStateChange(() => checkSession());

@@ -28,6 +28,7 @@
         Nivel:
         <select id="level-filter"><option value="">Todos</option></select>
       </label>
+      <button id="btn-clear-filters" style="margin-left:0.5rem">Limpiar filtros</button>
       <div id="results"></div>
     </section>
 
@@ -46,6 +47,7 @@
       </div>
 
       <div id="admin-panel" style="display:none">
+        <p id="entry-count" class="hint"></p>
         <h3>Añadir / editar entrada</h3>
         <form id="entry-form">
           <input type="hidden" id="entry-id" />
