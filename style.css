@@ -29,6 +29,17 @@ main { max-width: 1200px; margin: 0 auto; padding: 1rem; }
 .card h2 { margin-top: 0; color: var(--accent); }
 table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
 th, td { padding: 0.65rem; border-bottom: 1px solid #2a2e36; text-align: left; vertical-align: middle; font-size: 15px; }
+/* Primeras 4 columnas de texto (Digimon, Nivel, Felicidad, Total) */
+#results table th:nth-child(2),
+#results table th:nth-child(3),
+#results table th:nth-child(4),
+#results table th:nth-child(5),
+#results table td:nth-child(2),
+#results table td:nth-child(3),
+#results table td:nth-child(4),
+#results table td:nth-child(5) {
+  font-size: 17px;
+}
 th { color: var(--accent); }
 input, select, textarea, button {
   font: inherit;
