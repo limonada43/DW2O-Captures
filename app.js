@@ -40,9 +40,18 @@ function bestCombo(target) {
 }
 
 // ---------- Sprites ----------
+function canonicalName(name) {
+  if (!name) return name;
+  const lower = name.toLowerCase();
+  const found = allNameCandidates.find(n => n.toLowerCase() === lower);
+  return found || name;
+}
 function spriteUrl(e) {
   if (e && e.sprite_url) return e.sprite_url;
-  const nombre = (e && e.nombre) ? e.nombre : e;
+  const raw = (e && e.nombre) ? e.nombre : e;
+  const nombre = canonicalName(raw);
+  const gl = guideSpritesLower[nombre.toLowerCase()];
+  if (gl) return gl;
   if (guideSprites && guideSprites[nombre]) return guideSprites[nombre];
   // DAPI: https://digi-api.com/images/digimon/w/{Nombre}.png
   return `https://digi-api.com/images/digimon/w/${encodeURIComponent(nombre)}.png`;
@@ -53,12 +62,25 @@ let allEntries = [];
 let items = [];
 let isAdmin = false;
 let guideSprites = {};
+let guideSpritesLower = {};
+let allNameCandidates = [];
+
+function buildNameCandidates() {
+  const set = new Set();
+  Object.keys(guideSprites).forEach(n => set.add(n));
+  allEntries.forEach(e => { if (e.nombre) set.add(e.nombre); });
+  allNameCandidates = [...set].sort((a,b) => a.localeCompare(b));
+}
 
 async function loadGuideSprites() {
   try {
     const res = await fetch("data/sprites_guide.json");
-    if (res.ok) guideSprites = await res.json();
+    if (res.ok) {
+      guideSprites = await res.json();
+      for (const k of Object.keys(guideSprites)) guideSpritesLower[k.toLowerCase()] = guideSprites[k];
+    }
   } catch (e) { /* ignore */ }
+  buildNameCandidates();
 }
 
 // ---------- Render items ----------
@@ -94,6 +116,7 @@ async function loadEntries() {
   const { data, error } = await supabase.from("digimon_entries").select("*").order("nivel").order("nombre");
   if (error) { console.error(error); return; }
   allEntries = data || [];
+  buildNameCandidates();
   renderResults();
   populateLevelFilter();
 }
@@ -300,7 +323,7 @@ document.getElementById("btn-export-items").addEventListener("click", async () =
   downloadCsv("dw2o_items.csv", lines);
 });
 
-// ---------- Sprite preview en admin ----------
+// ---------- Sprite preview + sugerencias en admin ----------
 function updateSpritePreview() {
   const name = document.getElementById("entry-nombre").value.trim();
   const urlField = document.getElementById("entry-sprite").value.trim();
@@ -310,8 +333,40 @@ function updateSpritePreview() {
   img.src = urlField || spriteUrl({ nombre: name });
   img.onerror = () => { img.style.display = "none"; };
 }
-document.getElementById("entry-nombre").addEventListener("input", updateSpritePreview);
+
+function showNameSuggestions() {
+  const input = document.getElementById("entry-nombre");
+  const box = document.getElementById("name-suggestions");
+  const q = input.value.trim().toLowerCase();
+  if (!q) { box.style.display = "none"; box.innerHTML = ""; return; }
+  const matches = allNameCandidates.filter(n => n.toLowerCase().includes(q)).slice(0, 8);
+  if (matches.length === 0) { box.style.display = "none"; box.innerHTML = ""; return; }
+  box.innerHTML = matches.map(n => `
+    <div data-name="${n}">
+      <img src="${spriteUrl({ nombre: n })}" alt="" onerror="this.style.display='none'" />
+      <span>${n}</span>
+    </div>`).join("");
+  box.style.display = "block";
+  box.querySelectorAll("div[data-name]").forEach(div => {
+    div.addEventListener("click", () => {
+      input.value = div.dataset.name;
+      box.style.display = "none";
+      updateSpritePreview();
+    });
+  });
+}
+
+document.getElementById("entry-nombre").addEventListener("input", () => {
+  updateSpritePreview();
+  showNameSuggestions();
+});
 document.getElementById("entry-sprite").addEventListener("input", updateSpritePreview);
+
+// Ocultar sugerencias al hacer clic fuera
+document.addEventListener("click", (ev) => {
+  const box = document.getElementById("name-suggestions");
+  if (!ev.target.closest(".name-sug")) box.style.display = "none";
+});
 
 // ---------- Init ----------
 document.getElementById("search").addEventListener("input", renderResults);

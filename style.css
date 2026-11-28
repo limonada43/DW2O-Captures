@@ -50,6 +50,17 @@ button.danger { background: var(--danger); color: #fff; }
 #admin-section form { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
 #admin-section form input { flex: 1 1 140px; }
 #auth-box { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+.name-sug { position: relative; display: inline-block; }
+#name-suggestions {
+  position: absolute; left: 0; top: 100%; z-index: 30;
+  min-width: 220px; max-height: 220px; overflow-y: auto;
+  background: var(--card); border: 1px solid #2a2e36; border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0,0,0,.3); white-space: nowrap; font-size: 13px;
+  display: none;
+}
+#name-suggestions div { padding: 4px 10px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+#name-suggestions div:hover { background: rgba(128,128,128,.2); }
+#name-suggestions img { width: 24px; height: 24px; image-rendering: pixelated; }
 #results { margin-top: 1rem; overflow-x: auto; }
 footer { text-align: center; color: var(--muted); padding: 2rem 1rem; font-size: 0.85rem; }
 @media (max-width: 600px) {
