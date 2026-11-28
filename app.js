@@ -136,17 +136,139 @@ function populateLevelFilter() {
   sel.value = current;
 }
 
-function renderResults() {
+// ---------- Estado de ordenacion y filtros de tabla ----------
+let sortCol = null;
+let sortDir = "asc";
+let filters = {};
+let pendingFilters = {};
+let openFilterCol = null;
+
+function colValue(e, key) {
+  if (key === "nivel_maximo") return e.nivel_maximo == null ? null : e.nivel_maximo;
+  return e[key];
+}
+
+function distinctValues(key) {
+  const vals = new Set();
+  allEntries.forEach(e => {
+    const v = colValue(e, key);
+    vals.add(v == null ? "—" : String(v));
+  });
+  return [...vals].sort((a, b) => {
+    const na = Number(a), nb = Number(b);
+    if (!isNaN(na) && !isNaN(nb)) return na - nb;
+    return a.localeCompare(b);
+  });
+}
+
+function applyFiltersAndSort(list) {
   const q = document.getElementById("search").value.trim().toLowerCase();
   const lvl = document.getElementById("level-filter").value;
-  let filtered = allEntries;
-  if (q) filtered = filtered.filter(e => e.nombre.toLowerCase().includes(q));
-  if (lvl) filtered = filtered.filter(e => String(e.nivel) === lvl);
+  let out = list;
+  if (q) out = out.filter(e => e.nombre.toLowerCase().includes(q));
+  if (lvl) out = out.filter(e => String(e.nivel) === lvl);
+  for (const key of Object.keys(filters)) {
+    const sel = filters[key];
+    if (!sel) continue;
+    out = out.filter(e => {
+      const v = colValue(e, key);
+      const str = v == null ? "—" : String(v);
+      return sel.has(str);
+    });
+  }
+  if (sortCol) {
+    out = [...out].sort((a, b) => {
+      const va = colValue(a, sortCol), vb = colValue(b, sortCol);
+      if (va == null && vb == null) return 0;
+      if (va == null) return 1;
+      if (vb == null) return -1;
+      let cmp;
+      if (typeof va === "number" && typeof vb === "number") cmp = va - vb;
+      else cmp = String(va).localeCompare(String(vb));
+      return sortDir === "asc" ? cmp : -cmp;
+    });
+  }
+  return out;
+}
 
+function toggleSort(col) {
+  if (sortCol === col) sortDir = sortDir === "asc" ? "desc" : "asc";
+  else { sortCol = col; sortDir = "asc"; }
+  renderResults();
+}
+
+function toggleFilter(col) {
+  if (openFilterCol === col) {
+    openFilterCol = null;
+    pendingFilters = {};
+    renderResults();
+    return;
+  }
+  openFilterCol = col;
+  const cur = filters[col];
+  const all = distinctValues(col);
+  pendingFilters[col] = cur ? new Set(cur) : new Set(all);
+  renderResults();
+}
+
+function applyFilter(col) {
+  const sel = pendingFilters[col];
+  const all = distinctValues(col);
+  if (!sel || sel.size === all.length) filters[col] = null;
+  else filters[col] = new Set(sel);
+  openFilterCol = null;
+  pendingFilters = {};
+  renderResults();
+}
+
+function cancelFilter(col) {
+  openFilterCol = null;
+  pendingFilters = {};
+  renderResults();
+}
+
+function renderResults() {
+  const filtered = applyFiltersAndSort(allEntries);
   const container = document.getElementById("results");
   if (filtered.length === 0) { container.innerHTML = "<p>Sin resultados.</p>"; return; }
 
-  // group by search? just table
+  const filterableCols = ["nombre", "nivel", "felicidad_por_corazon", "felicidad_total", "nivel_maximo"];
+
+  function headerCell(label, key, sortable) {
+    if (!sortable && !filterableCols.includes(key)) {
+      return `<th>${label}</th>`;
+    }
+    const sortIcon = sortCol === key ? (sortDir === "asc" ? " ▲" : " ▼") : "";
+    const filterBtn = filterableCols.includes(key) ? `<button class="filter-btn" data-col="${key}">▾</button>` : "";
+    let dropdown = "";
+    if (filterableCols.includes(key) && openFilterCol === key) {
+      const sel = pendingFilters[key] || new Set(distinctValues(key));
+      const all = distinctValues(key);
+      const checks = all.map(v => {
+        const checked = sel.has(v) ? "checked" : "";
+        return `<label><input type="checkbox" data-col="${key}" value="${v}" ${checked} /> ${v}</label>`;
+      }).join("");
+      dropdown = `
+        <div class="filter-dropdown" data-col="${key}">
+          <div class="fd-actions">
+            <button data-selall="${key}">Todo</button>
+            <button data-clear="${key}">Ninguno</button>
+          </div>
+          <div class="fd-list">${checks}</div>
+          <div class="fd-actions">
+            <button data-apply="${key}">Aplicar</button>
+            <button data-cancel="${key}">Cancelar</button>
+          </div>
+        </div>`;
+    }
+    const sortAttr = sortable ? `data-sort="${key}"` : "";
+    return `<th>
+      <span class="th-label" ${sortAttr}>${label}${sortIcon}</span>
+      ${filterBtn}
+      ${dropdown}
+    </th>`;
+  }
+
   const rows = filtered.map(e => {
     const bc = bestCombo(e.felicidad_total);
     const comboHtml = bc ? `<span class="combo">${bc.texto}</span><br><small>suma ${bc.suma}, sobrante ${bc.sobrante}, items ${bc.items}${bc.mala ? ' <span class="bad">(mala)</span>' : ''}</small>` : "-";
@@ -166,9 +288,60 @@ function renderResults() {
 
   container.innerHTML = `
     <table>
-      <thead><tr><th></th><th>Digimon</th><th>Nivel</th><th>Felicidad/corazón</th><th>Total (3 corazones)</th><th>Mejor combinación</th><th>Nivel máximo</th><th></th></tr></thead>
+      <thead><tr>
+        ${headerCell("", "sprite", false)}
+        ${headerCell("Digimon", "nombre", true)}
+        ${headerCell("Nivel", "nivel", true)}
+        ${headerCell("Felicidad/corazón", "felicidad_por_corazon", true)}
+        ${headerCell("Total (3 corazones)", "felicidad_total", true)}
+        ${headerCell("Mejor combinación", "combo", false)}
+        ${headerCell("Nivel máximo", "nivel_maximo", true)}
+        ${headerCell("", "actions", false)}
+      </tr></thead>
       <tbody>${rows}</tbody>
     </table>`;
+
+  // sort handlers
+  container.querySelectorAll("span[data-sort]").forEach(el => {
+    el.style.cursor = "pointer";
+    el.addEventListener("click", () => toggleSort(el.dataset.sort));
+  });
+  // filter buttons
+  container.querySelectorAll("button.filter-btn").forEach(btn => {
+    btn.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      toggleFilter(btn.dataset.col);
+    });
+  });
+  // filter dropdown checkboxes
+  container.querySelectorAll(".filter-dropdown input[type=checkbox]").forEach(cb => {
+    cb.addEventListener("change", () => {
+      const col = cb.dataset.col;
+      if (!pendingFilters[col]) pendingFilters[col] = new Set(distinctValues(col));
+      if (cb.checked) pendingFilters[col].add(cb.value);
+      else pendingFilters[col].delete(cb.value);
+    });
+  });
+  container.querySelectorAll("button[data-selall]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const col = btn.dataset.selall;
+      pendingFilters[col] = new Set(distinctValues(col));
+      renderResults();
+    });
+  });
+  container.querySelectorAll("button[data-clear]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const col = btn.dataset.clear;
+      pendingFilters[col] = new Set();
+      renderResults();
+    });
+  });
+  container.querySelectorAll("button[data-apply]").forEach(btn => {
+    btn.addEventListener("click", () => applyFilter(btn.dataset.apply));
+  });
+  container.querySelectorAll("button[data-cancel]").forEach(btn => {
+    btn.addEventListener("click", () => cancelFilter(btn.dataset.cancel));
+  });
 
   // admin action handlers
   container.querySelectorAll("button[data-edit]").forEach(btn => {
@@ -373,6 +546,10 @@ document.getElementById("entry-sprite").addEventListener("input", updateSpritePr
 document.addEventListener("click", (ev) => {
   const box = document.getElementById("name-suggestions");
   if (!ev.target.closest(".name-sug")) box.style.display = "none";
+  if (!ev.target.closest("th") && openFilterCol) {
+    // keep pending; close by cancelling
+    cancelFilter(openFilterCol);
+  }
 });
 
 // ---------- Init ----------

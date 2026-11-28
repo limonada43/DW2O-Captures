@@ -73,6 +73,14 @@ button.danger { background: var(--danger); color: #fff; }
 #name-suggestions div { padding: 4px 10px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
 #name-suggestions div:hover { background: rgba(128,128,128,.2); }
 #name-suggestions img { width: 24px; height: 24px; image-rendering: pixelated; }
+.filter-btn { background: transparent; color: var(--muted); border: 1px solid #2a2e36; padding: 2px 6px; font-size: 12px; cursor: pointer; margin-left: 4px; }
+.th-label { cursor: pointer; }
+.filter-dropdown { position: absolute; z-index: 50; background: var(--card); border: 1px solid #2a2e36; border-radius: 8px; padding: 8px; margin-top: 4px; min-width: 160px; max-height: 260px; overflow-y: auto; box-shadow: 0 4px 14px rgba(0,0,0,.4); }
+.filter-dropdown label { display: block; padding: 2px 0; cursor: pointer; font-size: 13px; }
+.filter-dropdown .fd-list { max-height: 180px; overflow-y: auto; margin: 6px 0; }
+.filter-dropdown .fd-actions { display: flex; gap: 4px; flex-wrap: wrap; }
+.filter-dropdown .fd-actions button { background: #2a2e36; color: var(--fg); font-size: 12px; padding: 3px 8px; }
+th { position: relative; }
 #results { margin-top: 1rem; overflow-x: auto; }
 footer { text-align: center; color: var(--muted); padding: 2rem 1rem; font-size: 0.85rem; }
 @media (max-width: 600px) {
