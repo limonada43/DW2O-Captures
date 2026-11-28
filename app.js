@@ -43,6 +43,7 @@ function bestCombo(target) {
 function spriteUrl(e) {
   if (e && e.sprite_url) return e.sprite_url;
   const nombre = (e && e.nombre) ? e.nombre : e;
+  if (guideSprites && guideSprites[nombre]) return guideSprites[nombre];
   // DAPI: https://digi-api.com/images/digimon/w/{Nombre}.png
   return `https://digi-api.com/images/digimon/w/${encodeURIComponent(nombre)}.png`;
 }
@@ -51,6 +52,14 @@ function spriteUrl(e) {
 let allEntries = [];
 let items = [];
 let isAdmin = false;
+let guideSprites = {};
+
+async function loadGuideSprites() {
+  try {
+    const res = await fetch("data/sprites_guide.json");
+    if (res.ok) guideSprites = await res.json();
+  } catch (e) { /* ignore */ }
+}
 
 // ---------- Render items ----------
 async function loadItems() {
@@ -244,7 +253,5 @@ document.getElementById("btn-import").addEventListener("click", async () => {
 document.getElementById("search").addEventListener("input", renderResults);
 document.getElementById("level-filter").addEventListener("change", renderResults);
 
-loadItems();
-loadEntries();
-checkSession();
+loadGuideSprites().then(() => { loadItems(); loadEntries(); checkSession(); });
 supabase.auth.onAuthStateChange(() => checkSession());
