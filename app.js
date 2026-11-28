@@ -152,6 +152,7 @@ function renderResults() {
       document.getElementById("entry-nivelmax").value = e.nivel_maximo ?? "";
       document.getElementById("entry-sprite").value = e.sprite_url ?? "";
       document.getElementById("entry-notas").value = e.notas ?? "";
+      updateSpritePreview();
       window.scrollTo({top: document.getElementById("admin-section").offsetTop, behavior:"smooth"});
     });
   });
@@ -218,12 +219,14 @@ document.getElementById("entry-form").addEventListener("submit", async (ev) => {
   else {
     document.getElementById("entry-form").reset();
     document.getElementById("entry-id").value = "";
+    updateSpritePreview();
     loadEntries();
   }
 });
 document.getElementById("btn-cancel-edit").addEventListener("click", () => {
   document.getElementById("entry-form").reset();
   document.getElementById("entry-id").value = "";
+  updateSpritePreview();
 });
 
 // ---------- Import CSV ----------
@@ -248,6 +251,19 @@ document.getElementById("btn-import").addEventListener("click", async () => {
   if (error) status.textContent = "Error: " + error.message;
   else { status.textContent = `Importadas ${rows.length} filas.`; document.getElementById("import-text").value = ""; loadEntries(); }
 });
+
+// ---------- Sprite preview en admin ----------
+function updateSpritePreview() {
+  const name = document.getElementById("entry-nombre").value.trim();
+  const urlField = document.getElementById("entry-sprite").value.trim();
+  const img = document.getElementById("sprite-preview");
+  if (!name && !urlField) { img.style.display = "none"; return; }
+  img.style.display = "";
+  img.src = urlField || spriteUrl({ nombre: name });
+  img.onerror = () => { img.style.display = "none"; };
+}
+document.getElementById("entry-nombre").addEventListener("input", updateSpritePreview);
+document.getElementById("entry-sprite").addEventListener("input", updateSpritePreview);
 
 // ---------- Init ----------
 document.getElementById("search").addEventListener("input", renderResults);
