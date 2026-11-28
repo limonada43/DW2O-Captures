@@ -18,7 +18,7 @@ body {
 header { padding: 1.5rem 1rem; text-align: center; }
 header h1 { margin: 0; color: var(--accent); }
 .subtitle { color: var(--muted); margin: 0.25rem 0 0; }
-main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
+main { max-width: 1200px; margin: 0 auto; padding: 1rem; }
 .card {
   background: var(--card);
   border-radius: 10px;
@@ -28,7 +28,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
 }
 .card h2 { margin-top: 0; color: var(--accent); }
 table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
-th, td { padding: 0.5rem; border-bottom: 1px solid #2a2e36; text-align: left; vertical-align: middle; }
+th, td { padding: 0.65rem; border-bottom: 1px solid #2a2e36; text-align: left; vertical-align: middle; font-size: 15px; }
 th { color: var(--accent); }
 input, select, textarea, button {
   font: inherit;
@@ -43,8 +43,9 @@ button:hover { filter: brightness(1.1); }
 button.danger { background: var(--danger); color: #fff; }
 .filter { margin-left: 1rem; color: var(--muted); }
 #search { width: 100%; max-width: 320px; }
-.sprite { width: 40px; height: 40px; image-rendering: pixelated; background: #0002; border-radius: 4px; }
-.combo { font-family: monospace; color: var(--ok); }
+.sprite { width: 48px; height: 48px; image-rendering: pixelated; background: #0002; border-radius: 4px; }
+.combo { font-family: monospace; color: var(--ok); font-size: 18px; font-weight: 600; }
+.combo small { font-size: 13px; font-weight: 400; }
 .bad { color: var(--danger); }
 .hint { color: var(--muted); font-size: 0.85rem; }
 #admin-section form { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
@@ -64,6 +65,8 @@ button.danger { background: var(--danger); color: #fff; }
 #results { margin-top: 1rem; overflow-x: auto; }
 footer { text-align: center; color: var(--muted); padding: 2rem 1rem; font-size: 0.85rem; }
 @media (max-width: 600px) {
-  table { font-size: 0.85rem; }
-  .sprite { width: 32px; height: 32px; }
+  table { font-size: 13px; }
+  th, td { padding: 0.5rem; }
+  .sprite { width: 40px; height: 40px; }
+  .combo { font-size: 15px; }
 }
