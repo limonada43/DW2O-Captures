@@ -127,6 +127,7 @@ async function loadEntries() {
   const ec = document.getElementById("entry-count");
   if (ec) ec.textContent = "Total de entradas: " + allEntries.length;
   renderResults();
+  renderAdminEntries();
   populateLevelFilter();
 }
 
@@ -599,6 +600,56 @@ document.addEventListener("click", (ev) => {
     cancelFilter(openFilterCol);
   }
 });
+
+// ---------- Panel admin: listado de entradas ----------
+function renderAdminEntries() {
+  const container = document.getElementById("admin-entries");
+  if (!container) return;
+  const q = (document.getElementById("admin-search").value || "").trim().toLowerCase();
+  let list = [...allEntries].sort((a,b) => a.nivel - b.nivel || a.nombre.localeCompare(b.nombre));
+  if (q) list = list.filter(e => e.nombre.toLowerCase().includes(q) || String(e.nivel).includes(q));
+  if (list.length === 0) { container.innerHTML = "<p>Sin entradas.</p>"; return; }
+  const rows = list.map(e => `
+    <tr>
+      <td>${e.nivel}</td>
+      <td>${e.nombre}</td>
+      <td>${e.felicidad_por_corazon}</td>
+      <td>${e.nivel_maximo == null ? "—" : e.nivel_maximo}</td>
+      <td>
+        <button data-aedit="${e.id}">✏️</button>
+        <button data-adel="${e.id}" class="danger">🗑</button>
+      </td>
+    </tr>`).join("");
+  container.innerHTML = `
+    <table style="font-size:13px">
+      <thead><tr><th>Nivel</th><th>Digimon</th><th>Fel/cor</th><th>Niv.máx</th><th></th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+  container.querySelectorAll("button[data-aedit]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const e = allEntries.find(x => x.id === btn.dataset.aedit);
+      if (!e) return;
+      document.getElementById("entry-id").value = e.id;
+      document.getElementById("entry-nivel").value = e.nivel;
+      document.getElementById("entry-nombre").value = e.nombre;
+      document.getElementById("entry-felicidad").value = e.felicidad_por_corazon;
+      document.getElementById("entry-nivelmax").value = e.nivel_maximo ?? "";
+      document.getElementById("entry-sprite").value = e.sprite_url ?? "";
+      document.getElementById("entry-notas").value = e.notas ?? "";
+      updateSpritePreview();
+      window.scrollTo({top: document.getElementById("admin-section").offsetTop, behavior:"smooth"});
+    });
+  });
+  container.querySelectorAll("button[data-adel]").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      if (!confirm("¿Borrar esta entrada?")) return;
+      const { error } = await supabase.from("digimon_entries").delete().eq("id", btn.dataset.adel);
+      if (error) alert("Error: " + error.message); else loadEntries();
+    });
+  });
+}
+
+document.getElementById("admin-search").addEventListener("input", renderAdminEntries);
 
 // ---------- Init ----------
 document.getElementById("search").addEventListener("input", renderResults);
