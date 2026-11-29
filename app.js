@@ -64,7 +64,7 @@ let isAdmin = false;
 let guideSprites = {};
 let guideSpritesLower = {};
 let allNameCandidates = [];
-let digimonNames = [];
+let guideNames = [];
 
 // Alias para nombres cuya capitalizacion difiere de la guia
 const SPRITE_ALIASES = {
@@ -77,7 +77,7 @@ function buildNameCandidates() {
   const set = new Set();
   Object.keys(guideSprites).forEach(n => set.add(n));
   allEntries.forEach(e => { if (e.nombre) set.add(e.nombre); });
-  digimonNames.forEach(n => set.add(n));
+  guideNames.forEach(n => set.add(n));
   allNameCandidates = [...set].sort((a,b) => a.localeCompare(b));
 }
 
@@ -90,8 +90,8 @@ async function loadGuideSprites() {
     }
   } catch (e) { /* ignore */ }
   try {
-    const res2 = await fetch("data/digimon_names.json");
-    if (res2.ok) digimonNames = await res2.json();
+    const res2 = await fetch("data/guide_names.json");
+    if (res2.ok) guideNames = await res2.json();
   } catch (e) { /* ignore */ }
   buildNameCandidates();
 }
